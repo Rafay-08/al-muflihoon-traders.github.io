@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muflihoon Stationers | Premium Quality Hub</title>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-main: #111111;
+            --text-soft: #444444;
+            --text-muted: #777777;
+            --border-color: #e5e5e5;
+            --accent-color: #000000;
+            --accent-reverse: #ffffff;
+            --badge-bg: #f0f0f0;
+            --nav-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        .dark-theme {
+            --bg-primary: #0a192f;
+            --bg-secondary: #172a45;
+            --text-main: #f5f5f5;
+            --text-soft: #ccd6f6;
+            --text-muted: #8892b0;
+            --border-color: #233554;
+            --accent-color: #3066be;
+            --accent-reverse: #ffffff;
+            --badge-bg: #112240;
+            --nav-bg: rgba(10, 25, 47, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            transition: background-color 0.3s, border-color 0.3s, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .main-header {
+            position: sticky;
+            top: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            z-index: 1010;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @media(max-width: 768px) {
+            .nav-links {
+                position: static;
+                transform: none;
+                gap: 15px;
+            }
+            .main-header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px 2%;
+            }
+        }
+
+        .nav-link {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-soft);
+            font-weight: 500;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0; height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 1010;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--text-main);
+            color: var(--bg-primary);
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .hero-banner {
+            position: relative;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 120px 5%;
+            text-align: center;
+            color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-banner h1 {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-banner p {
+            color: #e0e0e0;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .shop-container {
+            padding: 40px 5%;
+        }
+
+        .section-header-title {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            border-left: 3px solid var(--text-main);
+            padding-left: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+            border-color: var(--text-main);
+        }
+
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; 
+            background: #f9f9f9;
+            overflow: hidden;
+        }
+
+        .product-image-container img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image-container img {
+            transform: scale(1.05);
+        }
+
+        .sale-tag {
+            position: absolute;
+            top: 10px; left: 10px;
+            background: var(--text-main);
+            color: var(--bg-primary);
+            font-size: 10px;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex-grow: 1;
+        }
+
+        .product-vendor {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            height: 36px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-price {
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: auto;
+            color: var(--text-main);
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: none;
+            border-top: 1px solid var(--border-color);
+            padding: 12px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .product-card:hover .add-to-cart-btn {
+            background: var(--text-main);
+            color: var(--bg-primary);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .product-modal {
+            background: var(--bg-primary);
+            max-width: 700px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media(max-width: 600px) {
+            .product-modal { grid-template-columns: 1fr; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px; right: 15px;
+            font-size: 24px; cursor: pointer; z-index: 10;
+        }
+
+        .modal-gallery { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .modal-main-img { width: 100%; height: 250px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border-color); }
+        .modal-thumbnails { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .thumb-img { width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 4px; border: 2px solid transparent; }
+        .thumb-img.active { border-color: var(--text-main); }
+
+        .modal-details { padding: 30px 20px; display: flex; flex-direction: column; gap: 18px; }
+        
+        .brand-options { display: flex; gap: 8px; flex-wrap: wrap; }
+        .brand-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px; font-size: 11px; cursor: pointer; border-radius: 4px; color: var(--text-main);
+            font-weight: 500;
+        }
+        .brand-btn.active { background: var(--text-main); color: var(--bg-primary); border-color: var(--text-main); }
+
+        .qty-controls { display: flex; align-items: center; gap: 15px; border: 1px solid var(--border-color); width: fit-content; padding: 5px 10px; border-radius: 4px; }
+        .qty-btn { background: none; border: none; cursor: pointer; font-size: 16px; color: var(--text-main); }
+        
+        .submit-btn {
+            background: var(--text-main); color: var(--bg-primary);
+            border: none; padding: 12px; font-size: 13px; font-weight: 600; text-transform: uppercase; cursor: pointer; border-radius: 4px;
+        }
+
+        .cart-drawer {
+            position: fixed; top: 0; right: -400px; width: 100%; max-width: 380px; height: 100%;
+            background: var(--bg-primary); box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+            z-index: 2500; display: flex; flex-direction: column; transition: right 0.3s ease;
+        }
+        .cart-drawer.active { right: 0; }
+        .drawer-header { padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .drawer-items { padding: 20px; flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        
+        .cart-item { display: flex; gap: 15px; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; }
+        .cart-item-details { flex-grow: 1; display: flex; flex-direction: column; gap: 2px; }
+        .cart-item-title { font-size: 13px; font-weight: 600; }
+        .cart-item-meta { font-size: 11px; color: var(--text-muted); }
+        .remove-item { font-size: 11px; color: red; background: none; border: none; cursor: pointer; text-align: left; margin-top: 4px; }
+        
+        .drawer-footer { padding: 20px; border-top: 1px solid var(--border-color); background: var(--bg-secondary); }
+        .cart-total-row { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 15px; font-size: 15px; }
+
+        .checkout-form-container { display: none; margin-bottom: 15px; }
+        .checkout-form-container input, .checkout-form-container textarea {
+            background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-main);
+            width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 4px; outline: none;
+        }
+
+        .contact-section { padding: 80px 5% 50px 5%; background: var(--bg-secondary); border-top: 1px solid var(--border-color); scroll-margin-top: 60px; }
+        .contact-grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        @media(max-width: 768px) { .contact-grid-container { grid-template-columns: 1fr; } }
+        .contact-info-block { display: flex; flex-direction: column; gap: 20px; }
+        .info-row { display: flex; gap: 15px; align-items: center; }
+        .info-icon-wrapper { width: 40px; height: 40px; background: var(--bg-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); }
+        .info-details label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); display: block; }
+        .info-details span, .info-details a { font-size: 14px; font-weight: 600; color: var(--text-main); text-decoration: none; }
+        .studio-map-card iframe { width: 100%; height: 220px; border: none; border-radius: 8px; }
+
+        .main-footer { text-align: center; padding: 20px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border-color); }
+
+        .toast-notif {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: #111; color: #fff; padding: 12px 24px; border-radius: 30px; font-size: 13px;
+            z-index: 9999; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: transform 0.3s ease;
+        }
+        .toast-notif.active { transform: translateX(-50%) translateY(0); }
+
+        .confirm-modal-box { background: var(--bg-primary); padding: 40px; border-radius: 8px; max-width: 500px; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .success-icon-circle { width: 50px; height: 50px; background: #e6f7ed; color: #28a745; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="brand-title" onclick="filterCategory('all', document.getElementById('lnk-home'))">Al Muflihoon Traders</div>
+        <nav class="nav-links">
+            <a class="nav-link active" id="lnk-home" onclick="filterCategory('all', this)">Home</a>
+            <a class="nav-link" onclick="filterCategory('stationery', this)">Stationery</a>
+            <a class="nav-link" onclick="filterCategory('general', this)">General Items</a>
+            <a class="nav-link" onclick="scrollToContact()">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+            <button class="icon-btn" onclick="toggleCart(true)" aria-label="Open Cart">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <span class="cart-badge" id="cart-counter">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <h1>Al Muflihoon Traders</h1>
+        <p>Your premium space for dedicated structural student/office stationery supplies and general electrical utilities.</p>
+    </section>
+
+    <section class="shop-container" id="shop-section">
+        <h2 class="section-header-title" id="section-title">All Products</h2>
+        <div class="products-grid" id="products-container-grid"></div>
+    </section>
+
+    <section class="contact-section" id="contact-section">
+        <div class="contact-grid-container">
+            <div class="contact-info-block">
+                <div>
+                    <h2>Get In Touch</h2>
+                    <p style="color: var(--text-soft); font-size: 14px;">Reach us anytime for instant commercial or retail orders support.</p>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon-wrapper">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </div>
+                    <div class="info-details">
+                        <label>Phone / Call Support Desk</label>
+                        <a href="tel:+923001234567" style="color:var(--text-main); font-weight:600;">+92 320 4814715</a>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon-wrapper">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </div>
+                    <div class="info-details">
+                        <label>Store Location</label>
+                        <span style="cursor:pointer;" onclick="triggerMapRedirection()">G-28 , Al Latif Center , Gulberg III Lahore</span>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon-wrapper">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </div>
+                    <div class="info-details">
+                        <label>Email Hub</label>
+                        <a href="mailto:support@muflihoon.com" style="color:var(--text-main); font-weight:600;">almuflihoontrader.line@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="studio-map-card" onclick="triggerMapRedirection()">
+                <iframe src="https://maps.google.com/maps?q=Lahore&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        © 2026 MUFLIHOON STATIONERS. All Rights Reserved. Quality & Trust.
+    </footer>
+
+    <div class="modal-overlay" id="quickview-modal" onclick="closeAllModals(event)">
+        <div class="product-modal" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeAllModals(null)">×</span>
+            <div class="modal-gallery">
+                <img src="" class="modal-main-img" id="modal-img" alt="Product Display">
+                <div class="modal-thumbnails" id="modal-thumbnails-container"></div>
+            </div>
+            <div class="modal-details">
+                <div>
+                    <h2 id="modal-title" style="font-size:18px; font-weight:700; text-transform:uppercase;">Product Title</h2>
+                    <div id="modal-price" style="font-size: 16px; font-weight:700; margin-top:6px; color:var(--text-main)">PKR 0</div>
+                </div>
+                <hr style="border:0; border-top:1px solid var(--border-color);">
+                <div>
+                    <label style="font-size:11px; font-weight:600; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:8px;">Available Brands</label>
+                    <div class="brand-options" id="brand-btns-container"></div>
+                </div>
+                <div class="qty-container">
+                    <label style="font-size:11px; font-weight:600; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:8px;">Quantity</label>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="updateModalQty(-1)">-</button>
+                        <div class="qty-val" id="modal-qty-counter">1</div>
+                        <button class="qty-btn" onclick="updateModalQty(1)">+</button>
+                    </div>
+                </div>
+                <button class="submit-btn" style="width:100%; margin-top:10px;" id="modal-submit-btn">Add To Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="cart-drawer-overlay" onclick="toggleCart(false)">
+        <div class="cart-drawer" onclick="event.stopPropagation()">
+            <div class="drawer-header">
+                <h3 style="text-transform:uppercase; font-size:14px; letter-spacing:1px;">Shopping Bag</h3>
+                <span style="cursor:pointer; font-size:24px; font-weight:300;" onclick="toggleCart(false)">×</span>
+            </div>
+            <div class="drawer-items" id="cart-items-container"></div>
+            <div class="drawer-footer">
+                <div class="cart-total-row">
+                    <span>Subtotal</span>
+                    <span id="cart-total-value">PKR 0</span>
+                </div>
+                <div class="checkout-form-container" id="checkout-form-block">
+                    <input type="text" id="cust-name" placeholder="Full Name" required>
+                    <textarea id="cust-addr" placeholder="Complete Address" rows="2" required></textarea>
+                </div>
+                <button class="submit-btn" style="width:100%;" id="cart-main-action-btn" onclick="handleCartAction()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="confirm-modal-box">
+            <div class="success-icon-circle">&checkmark;</div>
+            <h2 style="text-transform:uppercase; font-size:15px; margin-top:10px;">Order Registration Initialized!</h2>
+            <p style="font-size:14px; color:var(--text-soft); line-height:1.6; margin-top:10px; font-style: italic; font-weight: 500;">
+                "To complete your journey of quality and secure your order, please call our support desk at <span style="color:var(--text-main); font-weight:700; font-style:normal; white-space: nowrap;">+92 320 4814715</span>. We are ready to assist you!"
+            </p>
+            <button class="submit-btn" style="width:50%; margin-top:15px;" onclick="closeConfirmation()">Done</button>
+        </div>
+    </div>
+
+    <div class="toast-notif" id="toast-el">Item successfully added</div>
+
+    <script>
+        const fallbackImg = 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=400';
+
+        // =========================================================================
+        // 📥 CENTRALIZED INVENTORY DATABASE (TOTAL 40 PRODUCTS)
+        // =========================================================================
+        const PRODUCTS_DATA = [
+            // --- STATIONERY CATEGORY (20 ITEMS) ---
+            { id: "stat-1", title: "Dollar Pointer Pack of 10 Pcs", category: "stationery", price: 360, vendor: "Muflihoon Premium", brands: ["Dollar", "Piano", "Pelikan"], images: ["https://i.postimg.cc/05wQGpTs/dollarpointer.webp", "https://i.postimg.cc/MpWp8gvT/Dollarpointerblack.webp" , "https://i.postimg.cc/ZR3SNLCM/dollarpointerred.webp" , "https://i.postimg.cc/cL40zYbR/dollarpointergreen.webp"] },
+            { id: "stat-2", title: "Piano Crystal Gel Pen", category: "stationery", price: 300, vendor: "Muflihoon Premium", brands: ["Piano", "Dollar"], images: ["https://i.postimg.cc/VN82J0xY/pianocrustelgelblack.webp" , "https://i.postimg.cc/J7qBx8gm/pianocrysteljelpenred.webp"] },
+            { id: "stat-3", title: "Piano Jelflo Pack of 10 Pcs", category: "stationery", price: 300, vendor: "Muflihoon Premium", brands: ["Piano"], images: ["https://i.postimg.cc/PxFnfPJd/pianojelflowblack.webp" , "https://i.postimg.cc/hGSk9974/pianojelflowblue.webp" , "https://i.postimg.cc/ZRQXt2sK/pianojelflowred.webp"] },
+            { id: "stat-4", title: "Piano Solo Fine Pack", category: "stationery", price: 300, vendor: "Muflihoon Premium", brands: ["Piano"], images: ["https://i.postimg.cc/bwvMrzX9/pianosolofineblack.webp" , "https://i.postimg.cc/d3vNYFRb/pianosolofineblue.webp" , "https://i.postimg.cc/KvGppZYh/pianosolofinered.webp"] },
+            { id: "stat-5", title: "Uni Ball Signo UM-120 Pack Of 2 Pcs.", category: "stationery", price: 280, vendor: "Muflihoon Premium", brands: ["Uni-Ball"], images: ["https://i.postimg.cc/Gh6Y8QV5/uniballsignoum-120packof2pcsblack-76b73c66-de30-4b05-a7db-14d0bed8b983.webp" , "https://i.postimg.cc/XvbCxvVZ/uniballsignoum-120packof2pcsblue.webp" , "https://i.postimg.cc/NMN2g7RF/uniballsignoum-120packof2pcsgreen.webp" , "https://i.postimg.cc/4yqKcfL3/uniballsignoum-120packof2pcsred.webp"] },
+            { id: "stat-6", title: "Dollar My Pencil", category: "stationery", price: 300, vendor: "Muflihoon Premium", brands: ["Dollar" , "Piano"], images: ["https://i.postimg.cc/yYTWvm8Z/dollarmypencil456.webp"] },
+            { id: "stat-7", title: "Piano Ball Point Click Sky Pack of 10 Pcs", category: "stationery", price: 180, vendor: "Muflihoon Premium", brands: ["Piano"], images: ["https://i.postimg.cc/bJQ07vyv/pianoballpointclicksky.webp"] },
+            { id: "stat-8", title: "Piano Ball Point Pack of 10 Pcs", category: "stationery", price: 230, vendor: "Muflihoon Premium", brands: ["Piano"], images: ["https://i.postimg.cc/26mLB7YC/pianoballpointyellowblack.webp" , "https://i.postimg.cc/hvZX6Fd0/pianoballpointyellowblue.webp" , "https://i.postimg.cc/yY5JTHKy/pianoballpointyellowred.webp"] },
+            { id: "stat-9", title: "Document File A4", category: "stationery", price: 250, vendor: "Muflihoon Premium", brands: ["A4"], images: ["https://i.postimg.cc/mkPLcPPh/documentfilea4.webp" , "https://i.postimg.cc/QdG8txhM/Whats-App-Image2024-02-27at4-53-20AM.webp"] },
+            { id: "stat-10", title: "Metal Mesh Pen Jar Black", category: "stationery", price: 300, vendor: "Muflihoon Premium", brands: ["Metal"], images: ["https://i.postimg.cc/sgXkskZZ/metal-mesh-jar-aquare.webp" , "https://i.postimg.cc/4NJCF7fb/metal-mesh-jar.webp"] },
+            { id: "stat-11", title: "Shiny Stamp Pad Ink", category: "stationery", price: 480, vendor: "Muflihoon Premium", brands: ["Shiny"], images: ["https://i.postimg.cc/G28YRmbz/shinystamppadinks-63blue.webp" , "https://i.postimg.cc/8kvWncyn/shinystamppadinks-61black.webp" , "https://i.postimg.cc/TYqbfSvr/shinystamppadinks-62red-172e8268-c887-47a9-9702-bf7b9924e7af.webp"] },
+            { id: "stat-12", title: "Metal Mesh Tray 4 Tier", category: "stationery", price: 2275, vendor: "Muflihoon Premium", brands: ["Metal"], images: ["https://i.postimg.cc/qMkRXvW9/Metal-Meshtray4story.webp"] },
+            { id: "stat-13", title: "Dollar Permanent Marker Pack oF 12 Pcs", category: "stationery", price: 950, vendor: "Muflihoon Premium", brands: ["Dollar" , "Piano"], images: ["https://i.postimg.cc/nL52B5z9/dollarpermanentmarkerpackof12.webp" , "https://i.postimg.cc/856HHHJn/dollarpermanentmarkerpackof12black-ef2b38b2-f787-45d5-9b30-7bfe62b63e14.webp" , "https://i.postimg.cc/mkWS6H7y/dollarpermanentmarkerpackof12red.webp"] },
+            { id: "stat-14", title: "Piano Highlighter Pack of 4 Pcs", category: "stationery", price: 250, vendor: "Muflihoon Premium", brands: ["Piano", "Dollar"], images: ["https://i.postimg.cc/FHz0pZwc/pianohighighterwhitebodyall.webp"] },
+            { id: "stat-15", title: "Dollar Pen Ink 30ml Pack of 4 Pcs", category: "stationery", price: 200, vendor: "Muflihoon Premium", brands: ["Dollar"], images: ["https://i.postimg.cc/fT9NdnRc/dollarpeninkblue.webp" , "https://i.postimg.cc/QtCLxvzq/dollarpeninkblack30ml-85e3aaf4-f8e5-474f-945d-6cf53a12f846.webp"] },
+            { id: "stat-16", title: "Clip Board", category: "stationery", price: 275, vendor: "Muflihoon Premium", brands: ["Any"], images: ["https://i.postimg.cc/qMTT2D6z/clipboardtransparentlegalsize.webp"] },
+            { id: "stat-17", title: "Calculator Citizen CT-9814", category: "stationery", price: 1200, vendor: "Muflihoon Premium", brands: ["Citizen"], images: ["https://i.postimg.cc/fysrSF2p/citizencalculatorct-9814.webp"] },
+            { id: "stat-18", title: "Piano Tempo Marker Pack of 10 Pcs", category: "stationery", price: 150, vendor: "Muflihoon Premium", brands: ["Tempo Piano"], images: ["https://i.postimg.cc/L40PXfJb/pianotempomarkerblack.webp" , "https://i.postimg.cc/fTG07NjY/pianotempomarkerblue.webp" , "https://i.postimg.cc/TPGLSJ4Q/pianotempomarkerred.webp"] },
+            { id: "stat-19", title: "Dollar Board Marker Ink 15ml Pack of 4", category: "stationery", price: 600, vendor: "Muflihoon Premium", brands: ["Dollar"], images: ["https://i.postimg.cc/DfYCTSFq/dollarboardmarkerink15ml.webp"] },
+            { id: "stat-20", title: "Paper Ream 70gm BLC", category: "stationery", price: 920,  vendor: "Muflihoon Premium", brands: ["BLC"], images: ["https://i.postimg.cc/wBNwBXXM/OIP-(1).webp"] },
+            { id: "stat-20", title: "Paper Ream 70gm Copymate", category: "stationery", price: 890,  vendor: "Muflihoon Premium", brands: ["Copymate"], images: ["https://i.postimg.cc/MpMDs7r3/OIP.webp"] },
+            { id: "stat-20", title: "Paper Ream 70gm Double-A", category: "stationery", price: 1270,  vendor: "Muflihoon Premium", brands: ["AA"], images: ["https://i.postimg.cc/NMYkfWG7/OIP-(2).webp"] },
+
+            // --- GENERAL ITEMS CATEGORY (20 ITEMS) ---
+            { id: "gen-1", title: "LED Eco Desk Lamp", category: "general", price: 350, vendor: "Muflihoon Utilities", brands: ["Philips", "Anker"], images: ["https://images.unsplash.com/photo-1507473885765-e6ed057f782c?q=80&w=400", "https://images.unsplash.com/photo-1574269661728-5a098e6a0149?q=80&w=400"] },
+            { id: "gen-2", title: "Extension Power Board 4-Way", category: "general", price: 470, vendor: "Muflihoon Utilities", brands: ["Baseus", "Philips"], images: ["https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=400"] },
+            { id: "gen-3", title: "Rechargeable Emergency Light", category: "general", price: 650, vendor: "Muflihoon Utilities", brands: ["Homage", "Osaka"], images: ["https://images.unsplash.com/photo-1574269661728-5a098e6a0149?q=80&w=400"] },
+            { id: "gen-4", title: "Heavy Duty Scissors", category: "general", price: 160, vendor: "Muflihoon Utilities", brands: ["DLX", "Fish"], images: ["https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=400"] },
+            { id: "gen-5", title: "Desktop Calculator 12-Digit", category: "general", price: 420, vendor: "Muflihoon Utilities", brands: ["Casio", "Citizen"], images: ["https://images.unsplash.com/photo-1558317374-067fb5f30001?q=80&w=400"] },
+            { id: "gen-6", title: "USB High Speed Flash Drive 64GB", category: "general", price: 890, vendor: "Muflihoon Utilities", brands: ["Kingston", "SanDisk"], images: ["https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=400"] },
+            { id: "gen-7", title: "Wireless Optical Mouse 2.4GHz", category: "general", price: 550, vendor: "Muflihoon Utilities", brands: ["Logitech", "Atech"], images: ["https://images.unsplash.com/photo-1558317374-067fb5f30001?q=80&w=400"] },
+            { id: "gen-8", title: "Digital Wall Clock Modern", category: "general", price: 780, vendor: "Muflihoon Utilities", brands: ["Champion", "Seiko"], images: ["https://images.unsplash.com/photo-1507473885765-e6ed057f782c?q=80&w=400"] },
+            { id: "gen-9", title: "Premium Stainless Water Flask", category: "general", price: 950, vendor: "Muflihoon Utilities", brands: ["Miniso", "Local Premium"], images: ["https://images.unsplash.com/photo-1574269661728-5a098e6a0149?q=80&w=400"] },
+            { id: "gen-10", title: "Portable Rechargeable USB Fan", category: "general", price: 1200, vendor: "Muflihoon Utilities", brands: ["GFC", "Super Asia"], images: ["https://images.unsplash.com/photo-1558317374-067fb5f30001?q=80&w=400"] },
+            { id: "gen-11", title: "Anti-Static Keyboard Cleaning Kit", category: "general", price: 180, vendor: "Muflihoon Utilities", brands: ["Baseus", "Generic"], images: ["https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=400"] },
+            { id: "gen-12", title: "AAA Alkaline Batteries Pack", category: "general", price: 240, vendor: "Muflihoon Utilities", brands: ["Toshiba", "Panasonic"], images: ["https://images.unsplash.com/photo-1574269661728-5a098e6a0149?q=80&w=400"] },
+            { id: "gen-13", title: "AA High Capacity Batteries Pack", category: "general", price: 260, vendor: "Muflihoon Utilities", brands: ["Sony", "Energizer"], images: ["https://images.unsplash.com/photo-1507473885765-e6ed057f782c?q=80&w=400"] },
+            { id: "gen-14", title: "Heavy Duty Electrical Tape Roll", category: "general", price: 45, vendor: "Muflihoon Utilities", brands: ["Nitto", "Deer"], images: ["https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=400"] },
+            { id: "gen-15", title: "Ergonomic Cushion Footrest Pillow", category: "general", price: 1450, vendor: "Muflihoon Utilities", brands: ["Master", "Diamond"], images: ["https://images.unsplash.com/photo-1558317374-067fb5f30001?q=80&w=400"] },
+            { id: "gen-16", title: "Smart Surge Protector Plug", category: "general", price: 680, vendor: "Muflihoon Utilities", brands: ["Huntkey", "Philips"], images: ["https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=400"] },
+            { id: "gen-17", title: "Handheld Laser Pointer Pen", category: "general", price: 320, vendor: "Muflihoon Utilities", brands: ["Logitech", "Fine"], images: ["https://images.unsplash.com/photo-1507473885765-e6ed057f782c?q=80&w=400"] },
+            { id: "gen-18", title: "Universal Travel Adapter Plug", category: "general", price: 490, vendor: "Muflihoon Utilities", brands: ["Anker", "Baseus"], images: ["https://images.unsplash.com/photo-1574269661728-5a098e6a0149?q=80&w=400"] },
+            { id: "gen-19", title: "Compact Ledger Safe Cash Box", category: "general", price: 2450, vendor: "Muflihoon Utilities", brands: ["Sarkar Lockers", "Local Gold"], images: ["https://images.unsplash.com/photo-1558317374-067fb5f30001?q=80&w=400"] },
+            { id: "gen-20", title: "LED Pocket Keychain Torch", category: "general", price: 150, vendor: "Muflihoon Utilities", brands: ["Osaka", "Anker"], images: ["https://images.unsplash.com/photo-1507473885765-e6ed057f782c?q=80&w=400"] }
+        ];
+        // =========================================================================
+
+        let cart = [];
+        let currentSelectedProduct = null;
+        let selectedBrand = "";
+        let currentModalQty = 1;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCatalog(PRODUCTS_DATA);
+        });
+
+        function renderCatalog(products) {
+            const container = document.getElementById('products-container-grid');
+            container.innerHTML = "";
+            
+            products.forEach(product => {
+                const displayImg = (product.images && product.images.length > 0) ? product.images[0] : fallbackImg;
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = () => openQuickView(product.id);
+                card.innerHTML = `
+                    <div class="product-image-container">
+                        <span class="sale-tag">Premium</span>
+                        <img src="${displayImg}" alt="${product.title}">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-vendor">${product.vendor}</div>
+                        <div class="product-title">${product.title}</div>
+                        <div class="product-price">PKR ${product.price}</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="event.stopPropagation(); openQuickView('${product.id}')">Quick View</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterCategory(cat, element) {
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            if(element) element.classList.add('active');
+            
+            const titleEl = document.getElementById('section-title');
+            if (cat === 'all') {
+                titleEl.innerText = `All Products (${PRODUCTS_DATA.length} Items)`;
+                renderCatalog(PRODUCTS_DATA);
+            } else {
+                const filtered = PRODUCTS_DATA.filter(p => p.category === cat);
+                titleEl.innerText = `${cat === 'stationery' ? 'Stationery Portfolio' : 'General & Electrical Utilities'} (${filtered.length} Items)`;
+                renderCatalog(filtered);
+            }
+            window.scrollTo({ top: document.getElementById('shop-section').offsetTop - 70, behavior: 'smooth' });
+        }
+
+        function scrollToContact() {
+            document.getElementById('contact-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+        }
+
+        function openQuickView(id) {
+            const product = PRODUCTS_DATA.find(p => p.id === id);
+            currentSelectedProduct = product;
+            currentModalQty = 1;
+            selectedBrand = product.brands[0];
+
+            document.getElementById('modal-title').innerText = product.title;
+            document.getElementById('modal-price').innerText = `PKR ${product.price}`;
+            document.getElementById('modal-qty-counter').innerText = currentModalQty;
+            
+            const mainImg = document.getElementById('modal-img');
+            const productImages = (product.images && product.images.length > 0) ? product.images : [fallbackImg];
+            
+            mainImg.src = productImages[0];
+
+            const thumbContainer = document.getElementById('modal-thumbnails-container');
+            thumbContainer.innerHTML = "";
+            
+            productImages.forEach((imgUrl, index) => {
+                const thumb = document.createElement('img');
+                thumb.className = `thumb-img ${index === 0 ? 'active' : ''}`;
+                thumb.src = imgUrl;
+                thumb.onclick = function() {
+                    swapModalImage(imgUrl, this);
+                };
+                thumbContainer.appendChild(thumb);
+            });
+
+            const brandContainer = document.getElementById('brand-btns-container');
+            brandContainer.innerHTML = "";
+            product.brands.forEach((brand, i) => {
+                const btn = document.createElement('button');
+                btn.className = `brand-btn ${i === 0 ? 'active' : ''}`;
+                btn.innerText = brand;
+                btn.onclick = () => {
+                    document.querySelectorAll('.brand-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedBrand = brand;
+                };
+                brandContainer.appendChild(btn);
+            });
+
+            document.getElementById('modal-submit-btn').onclick = () => addProductToBag();
+            document.getElementById('quickview-modal').classList.add('active');
+        }
+
+        function swapModalImage(src, element) {
+            document.getElementById('modal-img').src = src;
+            document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function updateModalQty(amt) {
+            currentModalQty += amt;
+            if(currentModalQty < 1) currentModalQty = 1;
+            document.getElementById('modal-qty-counter').innerText = currentModalQty;
+        }
+
+        function closeAllModals(e) {
+            if(!e || e.target.classList.contains('modal-overlay') || e.target.classList.contains('modal-close')) {
+                document.getElementById('quickview-modal').classList.remove('active');
+            }
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer-overlay');
+            if(open) {
+                renderCartDOM();
+                drawer.classList.add('active');
+                setTimeout(() => document.querySelector('.cart-drawer').classList.add('active'), 10);
+            } else {
+                document.querySelector('.cart-drawer').classList.remove('active');
+                setTimeout(() => drawer.classList.remove('active'), 300);
+            }
+        }
+
+        function addProductToBag() {
+            const existing = cart.find(item => item.id === currentSelectedProduct.id && item.brand === selectedBrand);
+            const defaultImg = currentSelectedProduct.images.length > 0 ? currentSelectedProduct.images[0] : fallbackImg;
+            if(existing) {
+                existing.qty += currentModalQty;
+            } else {
+                cart.push({
+                    id: currentSelectedProduct.id,
+                    title: currentSelectedProduct.title,
+                    price: currentSelectedProduct.price,
+                    brand: selectedBrand,
+                    qty: currentModalQty,
+                    img: defaultImg
+                });
+            }
+            document.getElementById('quickview-modal').classList.remove('active');
+            updateCartBadges();
+            triggerToastNotification(`Added ${currentModalQty}x ${currentSelectedProduct.title} to Bag!`);
+        }
+
+        function removeCartItem(idx) {
+            cart.splice(idx, 1);
+            updateCartBadges();
+            renderCartDOM();
+        }
+
+        function updateCartBadges() {
+            const count = cart.reduce((total, item) => total + item.qty, 0);
+            document.getElementById('cart-counter').innerText = count;
+        }
+
+        function renderCartDOM() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = "";
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                subtotal += (item.price * item.qty);
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <img src="${item.img}" alt="${item.title}">
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-meta">Brand: ${item.brand} | Qty: ${item.qty}</div>
+                        <button class="remove-item" onclick="removeCartItem(${index})">Remove</button>
+                    </div>
+                    <div style="font-size:13px; font-weight:700;">PKR ${item.price * item.qty}</div>
+                `;
+                container.appendChild(row);
+            });
+
+            document.getElementById('cart-total-value').innerText = `PKR ${subtotal}`;
+        }
+
+        let isCheckoutPhase = false;
+
+        function handleCartAction() {
+            if(cart.length === 0) {
+                triggerToastNotification("Your Shopping Bag is empty!");
+                return;
+            }
+
+            const formBlock = document.getElementById('checkout-form-block');
+            const mainActionBtn = document.getElementById('cart-main-action-btn');
+
+            if(!isCheckoutPhase) {
+                formBlock.style.display = "block";
+                mainActionBtn.innerText = "Confirm Order & Register";
+                isCheckoutPhase = true;
+            } else {
+                const name = document.getElementById('cust-name').value.trim();
+                const address = document.getElementById('cust-addr').value.trim();
+
+                if(!name || !address) {
+                    triggerToastNotification("Please complete name and delivery coordinates details fields!");
+                    return;
+                }
+
+                toggleCart(false);
+                document.getElementById('confirm-modal').classList.add('active');
+                
+                cart = [];
+                updateCartBadges();
+                formBlock.style.display = "none";
+                mainActionBtn.innerText = "Proceed to Checkout";
+                document.getElementById('cust-name').value = "";
+                document.getElementById('cust-addr').value = "";
+                isCheckoutPhase = false;
+            }
+        }
+
+        function closeConfirmation() {
+            document.getElementById('confirm-modal').classList.remove('active');
+        }
+
+        function triggerToastNotification(msg) {
+            const toast = document.getElementById('toast-el');
+            toast.innerText = msg;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 300);
+        }
+
+        function triggerMapRedirection() {
+            window.open('https://maps.google.com/?q=Lahore', '_blank');
+        }
+    </script>
+</body>
+</html>
